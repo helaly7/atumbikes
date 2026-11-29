@@ -73,13 +73,13 @@ vm.runInContext(
     // The page script fills these in on load (drawChips/drawGrid/drawJ and the two
     // top-level assignments). Grab the HTML it produced so the same markup can be
     // baked into index.html below.
-    + 'REVIEWS,SHOPS,shopsPage,bikesPage,'
+    + 'REVIEWS,SHOPS,shopsPage,bikesPage,SHOW,showItems,numsHtml,'
     + 'home:{ddm:document.querySelector("#ddm").innerHTML,chips:document.querySelector("#chips").innerHTML,'
-    + 'grid:document.querySelector("#grid").innerHTML,'
+    + 'grid:document.querySelector("#grid").innerHTML,show:document.querySelector("#showIn").innerHTML,nums:document.querySelector("#numsIn").innerHTML,'
     + 'jchips:document.querySelector("#jchips").innerHTML,jbody:document.querySelector("#jbody").innerHTML}};',
   sandbox, { filename: 'index.html <script>' },
 );
-const { BIKES, IMGS, renderBike, bp, home, REVIEWS, SHOPS, shopsPage, bikesPage } = sandbox.__site;
+const { BIKES, IMGS, renderBike, bp, home, REVIEWS, SHOPS, shopsPage, bikesPage, SHOW, showItems, numsHtml } = sandbox.__site;
 
 // ---------------------------------------------------------------- helpers
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -118,7 +118,7 @@ for (const b of BIKES) {
 
 // The home page sections are not needed on bike pages; keep only the empty
 // containers the script fills in, so it runs unchanged.
-const homeShell = '<main id="top" hidden><div id="heroBike"></div><div id="chips"></div><div id="grid"></div>'
+const homeShell = '<main id="top" hidden><div id="showIn"></div><div id="numsIn"></div><div id="chips"></div><div id="grid"></div>'
   + '<div id="jchips"></div><div id="jbody"></div></main>';
 
 // ---------------------------------------------------------------- one page per bike
@@ -341,7 +341,7 @@ writeFileSync(join(ROOT, 'sitemap.xml'), sitemap);
 for (const L of LOCALES) {
   const dir = join(ROOT, L.path.replace(/\//g, ''));
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'index.html'), buildLocale(L, { html, BIKES, IMGS, SITE, logoSrc }));
+  writeFileSync(join(dir, 'index.html'), buildLocale(L, { html, BIKES, IMGS, SITE, logoSrc, SHOW, showItems, numsHtml }));
 }
 console.log(`Built translated home pages: ${LOCALES.map(L => L.path).join(', ')}`);
 html = html.replace('<link rel="canonical"', HREFLANG + '<link rel="canonical"');

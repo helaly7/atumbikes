@@ -54,7 +54,7 @@ const SHARED_CSS = `
 .note{color:var(--muted);font-size:15px;margin-top:18px}
 `;
 
-export function buildLocale(L, { html, BIKES, IMGS, SITE, logoSrc }) {
+export function buildLocale(L, { html, BIKES, IMGS, SITE, logoSrc, SHOW, showItems, numsHtml }) {
   const missing = BIKES.filter(b => !L.bikes[b.id]).map(b => b.id);
   if (missing.length) console.warn(`${L.code}: no text for ${missing.join(', ')} — using English. Add them to tools/locales/${L.code}.mjs`);
 
@@ -87,21 +87,19 @@ export function buildLocale(L, { html, BIKES, IMGS, SITE, logoSrc }) {
     return `<div class="tcat" id="cat-${c.toLowerCase()}"><h3>${catName(c)} <small>${L.models(list.length)}</small></h3><div class="grid">${list.map(card).join('')}</div></div>`;
   }).join('\n');
 
-  // Hero slideshow: same bikes and order as the English home page (HO there).
-  const HO = ['pulse', 'gravity', 'phantom', 'gravel'];
-  const HB = BIKES.filter(b => b.photos && b.photos.length)
-    .sort((p, q) => { const i = HO.indexOf(p.id), j = HO.indexOf(q.id); return (i < 0 ? HO.length : i) - (j < 0 ? HO.length : j); });
-  const hb0 = HB[0];
-  const slides = `<a class="hs" id="hsLink" href="/bikes/${hb0.id}/"><img class="hs-a on" src="${IMGS[hb0.photos[0]]}" alt="ATUM ${esc(hb0.name)}"><img class="hs-b" alt=""><span class="hs-cap"><span id="hsName">${esc(hb0.name)}</span><small id="hsCat">${catOne(hb0.cat)}</small></span></a>`
-    + `<div class="hs-dots" role="tablist" aria-label="${L.featured}">${HB.map((b, i) => `<button role="tab" aria-label="${esc(b.name)}" aria-selected="${i === 0}" data-i="${i}"></button>`).join('')}</div>`;
-  const script = `(function(){const HB=${JSON.stringify(HB.map(b => [b.id, b.name, catOne(b.cat), IMGS[b.photos[0]]]))};`
-    + `const el=document.getElementById('heroBike'),A=el.querySelector('.hs-a'),B=el.querySelector('.hs-b'),dots=[...el.querySelectorAll('.hs-dots button')];let front=A,back=B,hi=0,tm;`
-    + `function show(i){hi=(i+HB.length)%HB.length;const b=HB[hi];back.src=b[3];back.alt='ATUM '+b[1];back.onload=()=>{back.classList.add('on');front.classList.remove('on');[front,back]=[back,front]};`
-    + `document.getElementById('hsName').textContent=b[1];document.getElementById('hsCat').textContent=b[2];document.getElementById('hsLink').href='/bikes/'+b[0]+'/';dots.forEach((d,n)=>d.setAttribute('aria-selected',n===hi))}`
-    + `const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;function stop(){clearInterval(tm)}function start(){if(rm)return;stop();tm=setInterval(()=>show(hi+1),3000)}`
-    + `el.onmouseenter=stop;el.onmouseleave=start;el.addEventListener('focusin',stop);el.addEventListener('focusout',start);`
-    + `el.querySelector('.hs-dots').onclick=e=>{const i=e.target.dataset.i;if(i!=null){show(+i);start()}};`
-    + `document.addEventListener('visibilitychange',()=>document.hidden?stop():start());start()})();` + LANG_JS;
+  // Showroom, numbers band, intro and reveals: the same code and data as the English
+  // home page (SHOW, showroom(), reveal() in index.html), with translated text.
+  const src = name => { const m = html.match(new RegExp(`/\\*${name}\\{\\*/([\\s\\S]*?)/\\*\\}${name}\\*/`)); if (!m) throw new Error(`index.html: no /*${name}{*/ block`); return m[1]; };
+  const SHOWJS = src('showroom'), REVEALJS = src('reveal');
+  const showMarkup = new Function(`${SHOWJS};return showMarkup;`)();
+  const items = showItems(SHOW, {
+    kick: b => catOne(b.cat), sub: b => (L.bikes[b.id] || b).sub,
+    sizes: b => `${L.sizes}: ${b.sizes.map(L.size).join(L.sep)}`, colour: n => (L.colors || {})[n] || n,
+  });
+  const intro = (html.match(/<!--intro-->[\s\S]*?<!--\/intro-->/) || [''])[0];
+  const gate = (html.match(/<script id="introGate">[\s\S]*?<\/script>/) || [''])[0];
+  const script = `${SHOWJS}\n${REVEALJS}\n{const sh=showroom(document.getElementById('showIn'),${JSON.stringify(items)},${JSON.stringify(L.show)});`
+    + `introStart(()=>sh.go(0,1));reveal('.nums-lede,.nums-grid>div,#bikes h2,#bikes .lede,.tcats,.tcat h3,.card,#contact h2,.ccard')}\n` + LANG_JS;
 
   const url = SITE + L.path;
   const ld = {
@@ -132,17 +130,24 @@ ${preconnect}
 ${fonts}
 ${L.fontLink}
 ${style}
+${gate}
 </head>
 <body>
+${intro}
 <a class="skip" href="#top">${L.skip}</a>
 <header><div class="wrap"><a class="logo" href="${L.path}" aria-label="${esc(L.home)}"><img src="${logoSrc}" alt="ATUM" width="380" height="149"></a>
 <nav class="tnav" aria-label="${esc(L.navLabel)}"><a href="#bikes">${L.nav.bikes}</a><a href="/where-to-buy/">${L.nav.buy}</a><a class="hide-s" href="#contact">${L.nav.contact}</a>${langMenu(L.code, L.langLabel)}</nav></div></header>
 
 <main id="top">
-<div class="wrap hero">
-<h1>${L.h1}</h1>
-<div class="hero-art"><p>${L.heroP}</p><a class="btn hero-cta" href="#bikes">${L.heroCta}</a><div id="heroBike">${slides}</div></div>
-</div>
+<section class="show" id="show" aria-roledescription="carousel" aria-label="${esc(L.showLabel)}">
+<div class="wrap show-top"><h1 class="show-h1">${L.h1.replace(/<br>/g, ' ')}</h1></div>
+<div id="showIn">${showMarkup(items, L.show)}</div>
+</section>
+
+<section class="nums"><div class="wrap">
+<p class="nums-lede">${L.heroP}</p>
+<div class="nums-grid">${numsHtml(L.nums)}</div>
+</div></section>
 
 <section id="bikes"><div class="wrap">
 <h2>${L.rangeH}</h2>

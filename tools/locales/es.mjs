@@ -5,9 +5,7 @@ export default {
   code: 'es', path: '/es/', dir: 'ltr', ogLocale: 'es_ES',
   name: 'Español', short: 'ES',
   fontLink: '',
-  css: `
-.hero h1{font-size:clamp(22px,7.4vw,94px)}
-`,
+  css: '',
   cat: { MTB: 'Bicicletas de montaña', Road: 'Bicicletas de carretera', Gravel: 'Bicicletas gravel', Hybrid: 'Bicicletas híbridas', City: 'Bicicletas urbanas' },
   catOne: c => c.replace('Bicicletas', 'Bicicleta').replace(/as$/, 'a'),
   size: s => s,
@@ -30,6 +28,10 @@ export default {
   sr: { email: 'Correo', fb: 'Facebook', ig: 'Instagram', buy: 'Dónde comprar' },
   buyCard: 'Dónde comprar: tiendas oficiales ATUM',
   footer1: 'ATUM Bikes. Grandes bicis para grandes personas.', footer2: 'Garantía limitada de por vida en los cuadros ATUM.',
+  show: { view: 'Ver esta bici', buy: 'Dónde comprar', prev: 'Bici anterior', next: 'Bici siguiente', pick: 'Elige una bici', colour: 'Color', pg: '←', ng: '→', rtl: false },
+  colors: { 'Lemon and black': 'Lima y negro', 'Black, blue and red': 'Negro, azul y rojo', 'Black and yellow': 'Negro y amarillo', 'Teal and yellow': 'Turquesa y amarillo' },
+  nums: ['modelos en la gama', 'estilos: montaña, carretera, gravel, híbrida y urbana', 'ruedas en todas las bicis de montaña ATUM', 'garantía limitada en los cuadros ATUM', 'De por vida'],
+  showLabel: 'Bicis destacadas',
   bikes: {
     eclipse: {
       sub: 'Shimano 3 × 8, frenos Tektro',

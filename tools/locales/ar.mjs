@@ -9,15 +9,10 @@ export default {
 :root{--disp:'Cairo','Archivo',Arial,sans-serif;--body:'Cairo','Instrument Sans',system-ui,Arial,sans-serif}
 body{font-family:var(--body);line-height:1.75}
 h1,h2,h3{line-height:1.3;letter-spacing:0;font-stretch:normal}
-.hero h1{line-height:1.2;font-weight:800;font-size:clamp(24px,8vw,104px)}
-/* Mirror the English hero: text and button on the right, slideshow on the left */
-.hero-art p{left:auto;right:0}
-@media (min-width:901px){.hero-cta{left:auto;right:0}}
-.hs,.hs-dots{margin-left:0;margin-right:auto}
-.hs-dots{justify-content:flex-start}
-.hs-cap small{letter-spacing:0;text-transform:none;font-size:14px}
-.hs-cap #hsName{direction:ltr;unicode-bidi:isolate}
 .card{text-align:right}
+.s-name,.nums-grid b{font-stretch:normal;letter-spacing:0}
+.s-name{font-size:clamp(40px,6.5vw,92px);line-height:1.1}
+.s-kick{letter-spacing:0}
 .card .meta h3{font-family:'Archivo',Arial,sans-serif;direction:ltr;unicode-bidi:isolate}
 .ccard .cv{direction:ltr;unicode-bidi:isolate;text-align:right}
 .ccard .cv.tx{direction:rtl}
@@ -45,6 +40,10 @@ footer .soc{margin-left:0;margin-right:8px}
   sr: { email: 'البريد الإلكتروني', fb: 'فيسبوك', ig: 'إنستجرام', buy: 'أماكن البيع' },
   buyCard: 'أماكن بيع أتوم المعتمدة',
   footer1: 'دراجات أتوم. دراجات رائعة لناس رائعين.', footer2: 'ضمان محدود مدى الحياة على إطارات أتوم.',
+  show: { view: 'شاهد الدراجة', buy: 'أماكن البيع', prev: 'الدراجة السابقة', next: 'الدراجة التالية', pick: 'اختر دراجة', colour: 'اللون', pg: '→', ng: '←', rtl: true },
+  colors: { 'Lemon and black': 'ليموني وأسود', 'Black, blue and red': 'أسود وأزرق وأحمر', 'Black and yellow': 'أسود وأصفر', 'Teal and yellow': 'تركواز وأصفر' },
+  nums: ['موديل في التشكيلة', 'فئات: جبلية، سباق (رود)، جرافل، هايبرد ومدينة', 'مقاس العجلات في كل دراجات أتوم الجبلية', 'ضمان محدود على إطارات أتوم', 'مدى الحياة'],
+  showLabel: 'دراجات مختارة',
   bikes: {
     eclipse: {
       sub: 'هايبرد بمجموعة شيمانو 3 × 8 وفرامل تكترو',
