@@ -28,7 +28,7 @@ export default {
   sr: { email: 'Correo', fb: 'Facebook', ig: 'Instagram', buy: 'Dónde comprar' },
   buyCard: 'Dónde comprar: tiendas oficiales ATUM',
   footer1: 'ATUM Bikes. Grandes bicis para grandes personas.', footer2: 'Garantía limitada de por vida en los cuadros ATUM.',
-  show: { view: 'Ver esta bici', buy: 'Dónde comprar', prev: 'Bici anterior', next: 'Bici siguiente', pick: 'Elige una bici', colour: 'Color', pg: '←', ng: '→', rtl: false },
+  show: { view: 'Ver esta bici', buy: 'Dónde comprar', prev: 'Bici anterior', next: 'Bici siguiente', pick: 'Elige una bici', colour: 'Color', pg: '←', ng: '→', rtl: false, cardsH: 'Elige tu bici' },
   colors: { 'Lemon and black': 'Lima y negro', 'Black, blue and red': 'Negro, azul y rojo', 'Black and yellow': 'Negro y amarillo', 'Teal and yellow': 'Turquesa y amarillo' },
   nums: ['modelos en la gama', 'estilos: montaña, carretera, gravel, híbrida y urbana', 'ruedas en todas las bicis de montaña ATUM', 'garantía limitada en los cuadros ATUM', 'De por vida'],
   showLabel: 'Bicis destacadas',

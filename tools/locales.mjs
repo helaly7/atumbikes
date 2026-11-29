@@ -91,7 +91,7 @@ export function buildLocale(L, { html, BIKES, IMGS, SITE, logoSrc, SHOW, showIte
   // home page (SHOW, showroom(), reveal() in index.html), with translated text.
   const src = name => { const m = html.match(new RegExp(`/\\*${name}\\{\\*/([\\s\\S]*?)/\\*\\}${name}\\*/`)); if (!m) throw new Error(`index.html: no /*${name}{*/ block`); return m[1]; };
   const SHOWJS = src('showroom'), REVEALJS = src('reveal');
-  const showMarkup = new Function(`${SHOWJS};return showMarkup;`)();
+  const [showMarkup, cardsHtml] = new Function(`${SHOWJS};return [showMarkup, cardsHtml];`)();
   const items = showItems(SHOW, {
     kick: b => catOne(b.cat), sub: b => (L.bikes[b.id] || b).sub,
     sizes: b => `${L.sizes}: ${b.sizes.map(L.size).join(L.sep)}`, colour: n => (L.colors || {})[n] || n,
@@ -99,7 +99,7 @@ export function buildLocale(L, { html, BIKES, IMGS, SITE, logoSrc, SHOW, showIte
   const intro = (html.match(/<!--intro-->[\s\S]*?<!--\/intro-->/) || [''])[0];
   const gate = (html.match(/<script id="introGate">[\s\S]*?<\/script>/) || [''])[0];
   const script = `${SHOWJS}\n${REVEALJS}\n{const sh=showroom(document.getElementById('showIn'),${JSON.stringify(items)},${JSON.stringify(L.show)});`
-    + `introStart(()=>sh.go(0,1));reveal('.nums-lede,.nums-grid>div,#bikes h2,#bikes .lede,.tcats,.tcat h3,.card,#contact h2,.ccard')}\n` + LANG_JS;
+    + `introStart(()=>sh.go(0,1));reveal('.picks h2,.s-card,.nums-lede,.nums-grid>div,#bikes h2,#bikes .lede,.tcats,.tcat h3,.card,#contact h2,.ccard')}\n` + LANG_JS;
 
   const url = SITE + L.path;
   const ld = {
@@ -143,6 +143,11 @@ ${intro}
 <div class="wrap show-top"><h1 class="show-h1">${L.h1.replace(/<br>/g, ' ')}</h1></div>
 <div id="showIn">${showMarkup(items, L.show)}</div>
 </section>
+
+<section class="picks"><div class="wrap">
+<h2>${L.show.cardsH}</h2>
+<div class="s-cards">${cardsHtml(items)}</div>
+</div></section>
 
 <section class="nums"><div class="wrap">
 <p class="nums-lede">${L.heroP}</p>

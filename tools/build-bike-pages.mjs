@@ -75,7 +75,7 @@ vm.runInContext(
     // baked into index.html below.
     + 'REVIEWS,SHOPS,shopsPage,bikesPage,SHOW,showItems,numsHtml,'
     + 'home:{ddm:document.querySelector("#ddm").innerHTML,chips:document.querySelector("#chips").innerHTML,'
-    + 'grid:document.querySelector("#grid").innerHTML,show:document.querySelector("#showIn").innerHTML,nums:document.querySelector("#numsIn").innerHTML,'
+    + 'grid:document.querySelector("#grid").innerHTML,show:document.querySelector("#showIn").innerHTML,cards:document.querySelector("#cardsIn").innerHTML,nums:document.querySelector("#numsIn").innerHTML,'
     + 'jchips:document.querySelector("#jchips").innerHTML,jbody:document.querySelector("#jbody").innerHTML}};',
   sandbox, { filename: 'index.html <script>' },
 );
@@ -118,7 +118,7 @@ for (const b of BIKES) {
 
 // The home page sections are not needed on bike pages; keep only the empty
 // containers the script fills in, so it runs unchanged.
-const homeShell = '<main id="top" hidden><div id="showIn"></div><div id="numsIn"></div><div id="chips"></div><div id="grid"></div>'
+const homeShell = '<main id="top" hidden><div id="showIn"></div><div id="cardsIn"></div><div id="numsIn"></div><div id="chips"></div><div id="grid"></div>'
   + '<div id="jchips"></div><div id="jbody"></div></main>';
 
 // ---------------------------------------------------------------- one page per bike
