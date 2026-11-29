@@ -16,7 +16,7 @@ export default {
   desc: n => `ATUM Bikes: ${n} modelos de bicicletas de montaña, carretera, gravel, híbridas y urbanas con componentes Shimano y garantía de por vida en el cuadro. Ficha técnica, tallas, colores y dónde comprar.`,
   ogTitle: 'ATUM Bikes', ogDesc: 'Bicicletas de montaña, carretera, gravel, híbridas y urbanas con componentes Shimano.',
   listName: 'Bicicletas ATUM',
-  skip: 'Saltar al contenido', home: 'Inicio de ATUM', navLabel: 'Menú principal', langLabel: 'Idioma',
+  skip: 'Saltar al contenido', home: 'Inicio de ATUM', navLabel: 'Menú principal', menu: 'Menú', closeMenu: 'Cerrar menú', langLabel: 'Idioma',
   nav: { bikes: 'Bicicletas', buy: 'Dónde comprar', contact: 'Contacto' },
   h1: 'ATUM | Grandes bicis<br>para grandes personas.',
   heroP: 'Bicicletas que combinan fuerza, estilo y precisión, montadas con componentes Shimano, para senderos de montaña, calles de ciudad y todo lo que hay entre medias.',

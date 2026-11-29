@@ -42,8 +42,8 @@ const SHARED_CSS = `
 .tnav{display:flex;align-items:center;gap:18px;font-size:16px}
 .tnav>a{color:var(--muted);text-decoration:none;padding:11px 2px;white-space:nowrap}
 .tnav>a:hover{color:var(--ink)}
-@media (max-width:639px){.tnav{gap:12px;font-size:15px}.tnav .hide-s{display:none}}
-@media (max-width:430px){.tnav .hide-xs{display:none}}
+@media (max-width:639px){.tnav{gap:12px;font-size:15px}}
+[dir=rtl] .mbar{margin:0 8px 0 -10px}[dir=rtl] .nvl>a.soc{margin:20px 0 0 8px}
 .tcats{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
 .tcats a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none}
 .tcats a:hover{border-color:var(--ink)}
@@ -100,7 +100,15 @@ export function buildLocale(L, { html, BIKES, IMGS, SITE, logoSrc, SHOW, showIte
   const intro = (html.match(/<!--intro-->[\s\S]*?<!--\/intro-->/) || [''])[0];
   const gate = (html.match(/<script id="introGate">[\s\S]*?<\/script>/) || [''])[0];
   const script = `${SHOWJS}\n${REVEALJS}\n{const sh=showroom(document.getElementById('showIn'),${JSON.stringify(items)},${JSON.stringify(L.show)});`
-    + `introStart(()=>sh.go(0,1));reveal('.picks h2,.s-card,.nums-lede,.nums-grid>div,#bikes h2,#bikes .lede,.tcats,.tcat h3,.card,#contact h2,.ccard')}\n` + LANG_JS;
+    + `introStart(()=>sh.go(0,1));reveal('.picks h2,.s-card,.nums-lede,.nums-grid>div,#bikes h2,#bikes .lede,.tcats,.tcat h3,.card,#contact h2,.ccard')}\n` + LANG_JS + '\n' + menuJs();
+
+  // Phone menu (☰): same markup, CSS and behaviour as the English header.
+  const socials = [...html.matchAll(/<a class="ct soc" (href="[^"]+")[^>]*aria-label="ATUM on (Facebook|Instagram)"[^>]*>([\s\S]*?)<\/a>/g)]
+    .slice(0, 2).map(m => `<a class="soc" ${m[1]} target="_blank" rel="noopener" aria-label="${esc(m[2] === 'Facebook' ? L.sr.fb : L.sr.ig)}">${m[3]}</a>`).join('');
+  const menuBtn = ((html.match(/<div class="mbar">[\s\S]*?<\/button><\/div>/) || [''])[0]).replace('aria-label="Menu"', `aria-label="${esc(L.menu)}"`);
+  function menuJs() { return `{const hdr=document.querySelector('header'),mnb=document.getElementById('mnb'),nvl=document.getElementById('nvl');if(mnb){const set=o=>{hdr.classList.toggle('mo',o);mnb.setAttribute('aria-expanded',o);mnb.setAttribute('aria-label',o?${JSON.stringify(L.closeMenu)}:${JSON.stringify(L.menu)});document.documentElement.style.overflow=o?'hidden':''};`
+    + `mnb.onclick=()=>set(!hdr.classList.contains('mo'));nvl.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hdr.classList.contains('mo')){set(false);mnb.focus()}});addEventListener('resize',()=>{if(innerWidth>=640&&hdr.classList.contains('mo'))set(false)})}}`; }
+  if (!socials || !menuBtn) throw new Error('index.html: could not copy the phone menu (socials or .mbar)');
 
   const url = SITE + L.path;
   const ld = {
@@ -137,7 +145,7 @@ ${gate}
 ${intro}
 <a class="skip" href="#top">${L.skip}</a>
 <header><div class="wrap"><a class="logo" href="${L.path}" aria-label="${esc(L.home)}"><img src="${logoSrc}" alt="ATUM" width="380" height="149"></a>
-<nav class="tnav" aria-label="${esc(L.navLabel)}"><a href="#bikes">${L.nav.bikes}</a><a class="hide-xs" href="/where-to-buy/">${L.nav.buy}</a><a class="hide-s" href="#contact">${L.nav.contact}</a>${langMenu(L.code, L.langLabel)}</nav></div></header>
+<nav class="tnav" aria-label="${esc(L.navLabel)}"><a href="#bikes">${L.nav.bikes}</a><div class="nvl" id="nvl"><a href="/where-to-buy/">${L.nav.buy}</a><a href="#contact">${L.nav.contact}</a>${socials}</div>${langMenu(L.code, L.langLabel)}</nav>${menuBtn}</div></header>
 
 <main id="top">
 <section class="show" id="show" aria-roledescription="carousel" aria-label="${esc(L.showLabel)}">
