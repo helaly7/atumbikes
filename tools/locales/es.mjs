@@ -11,7 +11,7 @@ export default {
   size: s => s,
   sep: ', ',
   models: n => `${n} ${n === 1 ? 'modelo' : 'modelos'}`,
-  price: 'Consultar precio', sizes: 'Tallas', more: 'Ficha técnica y fotos →',
+  price: 'Consultar precio', sizes: 'Tallas', sizeOne: 'Talla', more: 'Ficha técnica y fotos →',
   title: 'ATUM Bikes | Bicicletas de montaña, carretera, gravel e híbridas con Shimano',
   desc: n => `ATUM Bikes: ${n} modelos de bicicletas de montaña, carretera, gravel, híbridas y urbanas con componentes Shimano y garantía de por vida en el cuadro. Ficha técnica, tallas, colores y dónde comprar.`,
   ogTitle: 'ATUM Bikes', ogDesc: 'Bicicletas de montaña, carretera, gravel, híbridas y urbanas con componentes Shimano.',
@@ -29,7 +29,7 @@ export default {
   buyCard: 'Dónde comprar: tiendas oficiales ATUM',
   footer1: 'ATUM Bikes. Grandes bicis para grandes personas.', footer2: 'Garantía limitada de por vida en los cuadros ATUM.',
   show: { view: 'Ver esta bici', buy: 'Dónde comprar', prev: 'Bici anterior', next: 'Bici siguiente', pick: 'Elige una bici', colour: 'Color', pg: '←', ng: '→', rtl: false, cardsH: 'Elige tu bici' },
-  colors: { 'Lemon and black': 'Lima y negro', 'Black, blue and red': 'Negro, azul y rojo', 'Black and yellow': 'Negro y amarillo', 'Teal and yellow': 'Turquesa y amarillo' },
+  colors: { 'Lemon and black': 'Lima y negro', 'Black, blue and red': 'Negro, azul y rojo', 'Black and yellow': 'Negro y amarillo', 'Teal and yellow': 'Turquesa y amarillo', 'Red and white': 'Rojo y blanco' },
   nums: ['modelos en la gama', 'estilos: montaña, carretera, gravel, híbrida y urbana', 'ruedas en todas las bicis de montaña ATUM', 'garantía limitada en los cuadros ATUM', 'De por vida'],
   showLabel: 'Bicis destacadas',
   bikes: {

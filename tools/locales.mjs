@@ -43,6 +43,7 @@ const SHARED_CSS = `
 .tnav>a{color:var(--muted);text-decoration:none;padding:11px 2px;white-space:nowrap}
 .tnav>a:hover{color:var(--ink)}
 @media (max-width:639px){.tnav{gap:12px;font-size:15px}.tnav .hide-s{display:none}}
+@media (max-width:430px){.tnav .hide-xs{display:none}}
 .tcats{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
 .tcats a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none}
 .tcats a:hover{border-color:var(--ink)}
@@ -94,7 +95,7 @@ export function buildLocale(L, { html, BIKES, IMGS, SITE, logoSrc, SHOW, showIte
   const [showMarkup, cardsHtml] = new Function(`${SHOWJS};return [showMarkup, cardsHtml];`)();
   const items = showItems(SHOW, {
     kick: b => catOne(b.cat), sub: b => (L.bikes[b.id] || b).sub,
-    sizes: b => `${L.sizes}: ${b.sizes.map(L.size).join(L.sep)}`, colour: n => (L.colors || {})[n] || n,
+    sizes: b => `${b.sizes.length > 1 ? L.sizes : (L.sizeOne || L.sizes)}: ${b.sizes.map(L.size).join(L.sep)}`, colour: n => (L.colors || {})[n] || n,
   });
   const intro = (html.match(/<!--intro-->[\s\S]*?<!--\/intro-->/) || [''])[0];
   const gate = (html.match(/<script id="introGate">[\s\S]*?<\/script>/) || [''])[0];
@@ -136,7 +137,7 @@ ${gate}
 ${intro}
 <a class="skip" href="#top">${L.skip}</a>
 <header><div class="wrap"><a class="logo" href="${L.path}" aria-label="${esc(L.home)}"><img src="${logoSrc}" alt="ATUM" width="380" height="149"></a>
-<nav class="tnav" aria-label="${esc(L.navLabel)}"><a href="#bikes">${L.nav.bikes}</a><a href="/where-to-buy/">${L.nav.buy}</a><a class="hide-s" href="#contact">${L.nav.contact}</a>${langMenu(L.code, L.langLabel)}</nav></div></header>
+<nav class="tnav" aria-label="${esc(L.navLabel)}"><a href="#bikes">${L.nav.bikes}</a><a class="hide-xs" href="/where-to-buy/">${L.nav.buy}</a><a class="hide-s" href="#contact">${L.nav.contact}</a>${langMenu(L.code, L.langLabel)}</nav></div></header>
 
 <main id="top">
 <section class="show" id="show" aria-roledescription="carousel" aria-label="${esc(L.showLabel)}">

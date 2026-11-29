@@ -357,12 +357,12 @@ header.mo .nvl{display:flex}
 /* ---------- bike cards under the showroom ---------- */
 .picks{padding:clamp(48px,7vw,90px) 0 0}
 .picks h2{margin:0 0 22px}
-.s-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.s-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
 .s-card{--cfg:#0E1B3D;position:relative;display:flex;flex-direction:column;min-height:300px;padding:22px 22px 0;border-radius:10px;background:var(--cbg);color:var(--cfg);text-decoration:none;overflow:hidden;transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s}
 .s-card[data-t=d]{--cfg:#fff}
 .s-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(14,27,61,.18)}
 .s-ck{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
-.s-card h3{margin:4px 0 0;font-size:clamp(30px,3vw,40px);font-weight:900;font-stretch:72%;line-height:.92;text-transform:uppercase;color:inherit}
+.s-card h3{margin:4px 0 0;font-size:clamp(28px,2.6vw,36px);font-weight:900;font-stretch:72%;line-height:.92;text-transform:uppercase;color:inherit}
 .s-card img{display:block;width:112%;max-width:none;height:auto;margin:auto -6% -12px;filter:drop-shadow(0 14px 12px rgba(0,0,0,.22));transition:transform .6s cubic-bezier(.22,1,.36,1)}
 .s-card:hover img{transform:translateX(calc(var(--dir,1)*6%))}
 [dir=rtl] .s-card{--dir:-1}
@@ -812,7 +812,8 @@ $('#jchips').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;ji=+i;[...
 const SHOW=[ // showroom: bikes with cut-out photos, in order. i = index into the bike's colors; t = text tone on the colour (l light, d dark)
  {id:'pulse',c:[{i:0,img:'/images/cut/pulse-lemon.webp',h:675,bg:'#F3F6C4',t:'l'}]},
  {id:'gravity',c:[{i:0,img:'/images/cut/gravity-blue.webp',h:619,bg:'#C8312B',t:'d'},{i:1,img:'/images/cut/gravity-yellow.webp',h:625,bg:'#1E4CA2',t:'d'}]},
- {id:'phantom',c:[{i:0,img:'/images/cut/phantom-teal.webp',h:700,bg:'#E7B524',t:'l'}]}];
+ {id:'phantom',c:[{i:0,img:'/images/cut/phantom-teal.webp',h:700,bg:'#E7B524',t:'l'}]},
+ {id:'eclipse',c:[{i:2,img:'/images/cut/eclipse-red.webp',h:695,bg:'#14213F',t:'d'}]}];
 const KIND1={MTB:'Mountain bike',Road:'Road bike',Gravel:'Gravel bike',Hybrid:'Hybrid bike',City:'City bike'};
 const SHOWT={view:'View this bike',buy:'Where to buy',prev:'Previous bike',next:'Next bike',pick:'Choose a bike',colour:'Colour',pg:'←',ng:'→',rtl:false};
 const showItems=(SH,f)=>SH.map(s=>{const b=BIKES.find(x=>x.id===s.id);return{id:b.id,name:b.name,ghost:b.name.split(' ')[0].toUpperCase(),kick:f.kick(b),sub:f.sub(b),sizes:f.sizes(b),c:s.c.map(c=>({img:c.img,h:c.h,bg:c.bg,t:c.t,n:f.colour(b.colors[c.i].n),sw:b.colors[c.i].h}))}});
