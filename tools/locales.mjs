@@ -175,7 +175,7 @@ ${sections}
 <h2>${L.contactH}</h2>
 <p class="lede">${L.contactLede}</p>
 <div class="cgrid">
-<a class="ccard" href="mailto:atumbikes@gmail.com?subject=${encodeURIComponent(L.mailSubject)}" target="_blank" rel="noopener"><span class="ck">${svgOf('Email')}<span class="sr">${L.sr.email}</span></span><span class="cv">atumbikes@gmail.com</span></a>
+<a class="ccard" href="mailto:support.atumbikes@gmail.com?subject=${encodeURIComponent(L.mailSubject)}" target="_blank" rel="noopener"><span class="ck">${svgOf('Email')}<span class="sr">${L.sr.email}</span></span><span class="cv">support.atumbikes@gmail.com</span></a>
 <a class="ccard" href="https://www.facebook.com/atumbikesofficial/" target="_blank" rel="noopener"><span class="ck">${svgOf('Facebook')}<span class="sr">${L.sr.fb}</span></span><span class="cv">facebook.com/atumbikesofficial</span></a>
 <a class="ccard" href="https://www.instagram.com/atumbikesofficial/" target="_blank" rel="noopener"><span class="ck">${svgOf('Instagram')}<span class="sr">${L.sr.ig}</span></span><span class="cv">@atumbikesofficial</span></a>
 <a class="ccard" href="/where-to-buy/"><span class="ck">${svgOf('Warranty')}<span class="sr">${L.sr.buy}</span></span><span class="cv tx">${L.buyCard}</span></a>
@@ -183,7 +183,7 @@ ${sections}
 </div></section>
 </main>
 
-<footer><div class="wrap"><span>${L.footer1}</span><span>${L.footer2} <a href="mailto:atumbikes@gmail.com" target="_blank" rel="noopener">atumbikes@gmail.com</a></span></div></footer>
+<footer><div class="wrap"><span>${L.footer1}</span><span>${L.footer2} <a href="mailto:support.atumbikes@gmail.com" target="_blank" rel="noopener">support.atumbikes@gmail.com</a></span></div></footer>
 <script>${script}</script>
 </body>
 </html>
